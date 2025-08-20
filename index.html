@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BANGLARBHUMI – Land Records of West Bengal</title>
+  <meta name="description" content="A well-structured guide to BANGLARBHUMI, the land records and services portal of West Bengal, including features, how-to steps, FAQs, and tips." />
+  <style>
+    /* CSS Variables */
+    :root {
+      --bg: #0f172a;           /* slate-900 */
+      --bg-soft: #111827;      /* gray-900 */
+      --panel: #111827;        /* gray-900 */
+      --muted: #94a3b8;        /* slate-400 */
+      --text: #e5e7eb;         /* gray-200 */
+      --brand: #22d3ee;        /* cyan-400 */
+      --brand-2: #7c3aed;      /* violet-600 */
+      --accent: #10b981;       /* emerald-500 */
+      --warning: #f59e0b;      /* amber-500 */
+      --danger: #ef4444;       /* red-500 */
+      --ring: rgba(34, 211, 238, .35);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-soft: 0 10px 30px rgba(0,0,0,.35);
+      --shadow-inner: inset 0 1px 0 rgba(255,255,255,.03);
+      --grid-gap: clamp(14px, 2vw, 24px);
+      --maxw: 1200px;
+    }
+
+    /* Global Reset & Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Helvetica, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 10% -10%, rgba(124, 58, 237,.25), transparent 60%),
+                  radial-gradient(1200px 800px at 110% 10%, rgba(34, 211, 238,.25), transparent 60%),
+                  linear-gradient(180deg, #0b1020, var(--bg));
+      line-height: 1.65;
+    }
+
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container { width: min(100%, var(--maxw)); margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header.site-header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: saturate(120%) blur(8px);
+      background: linear-gradient(180deg, rgba(17,24,39,.82), rgba(17,24,39,.65));
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .4px; }
+    .brand .logo {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--brand), var(--brand-2), var(--accent), var(--brand));
+      box-shadow: var(--shadow-soft);
+      position: relative; isolation: isolate;
+    }
+    .brand .logo::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--bg-soft); box-shadow: var(--shadow-inner); }
+    .brand span { font-size: 1.05rem; }
+
+    nav ul { list-style: none; display: flex; gap: 14px; padding: 0; margin: 0; }
+    nav a { display: inline-block; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.06); opacity: .9; }
+    nav a:hover { border-color: rgba(255,255,255,.16); opacity: 1; background: rgba(255,255,255,.03); }
+
+    /* Hero */
+    .hero { padding: 56px 0 24px; text-align: center; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.15; margin: 0 0 12px; }
+    .hero p { margin: 0 auto; max-width: 70ch; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.125rem); }
+
+    /* Prose */
+    .prose { margin-top: 36px; display: grid; grid-template-columns: 1fr; gap: var(--grid-gap); }
+    @media (min-width: 980px) {
+      .prose { grid-template-columns: 2.1fr 1fr; align-items: start; }
+    }
+
+    article, aside { background: rgba(17,24,39,.6); border: 1px solid rgba(255,255,255,.06); border-radius: var(--radius-xl); box-shadow: var(--shadow-soft); }
+    article { padding: clamp(18px, 2vw, 26px); }
+    article h2 { font-size: clamp(1.3rem, 2.6vw, 1.8rem); margin-top: 1.6em; }
+    article h3 { font-size: 1.1rem; margin-top: 1.4em; }
+    article p, article li { color: #d1d5db; }
+
+    .toc { padding: 18px; position: sticky; top: 84px; }
+    .toc h3 { margin-top: 0; font-size: 1rem; }
+    .toc a { display: block; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.05); margin-bottom: 8px; font-size: .98rem; }
+    .toc a:hover { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.14); }
+
+    /* Cards */
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--grid-gap); margin: 18px 0; }
+    .card { padding: 16px; border-radius: var(--radius-lg); border: 1px solid rgba(255,255,255,.06); background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01)); box-shadow: var(--shadow-soft); }
+    .card h4 { margin: 8px 0; }
+
+    /* Step List */
+    .steps { counter-reset: step; display: grid; gap: 10px; }
+    .steps li { list-style: none; position: relative; padding: 14px 14px 14px 48px; border: 1px dashed rgba(255,255,255,.12); border-radius: var(--radius-lg); }
+    .steps li::before {
+      counter-increment: step; content: counter(step);
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(circle at 30% 30%, var(--brand), var(--brand-2));
+      color: white; font-weight: 700; font-size: .9rem; box-shadow: 0 4px 14px var(--ring);
+    }
+
+    /* Info Blocks */
+    .note { border-left: 4px solid var(--brand); padding: 12px 14px; background: rgba(34,211,238,.06); border-radius: 10px; }
+    .warn { border-left: 4px solid var(--warning); padding: 12px 14px; background: rgba(245,158,11,.08); border-radius: 10px; }
+
+    /* FAQ (CSS-only accordion) */
+    .faq details { border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius-md); padding: 12px 14px; background: rgba(255,255,255,.02); }
+    .faq details + details { margin-top: 10px; }
+    .faq summary { cursor: pointer; font-weight: 600; }
+
+    /* Footer */
+    footer { margin: 40px 0 60px; text-align: center; color: var(--muted); font-size: .95rem; }
+
+    /* Print */
+    @media print {
+      header.site-header, .toc { display:none !important; }
+      body { background: white; color: #111; }
+      article, aside { box-shadow: none; border: none; background: white; }
+      a { color: #0a58ca; text-decoration: underline; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner container">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Guide: BANGLARBHUMI (West Bengal Land Records)</span>
+      </div>
+      <nav aria-label="On-page navigation">
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#howto">How‑to</a></li>
+          <li><a href="#faqs">FAQs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <h1>BANGLARBHUMI – Land Records of West Bengal</h1>
+    <p id="overview">
+      This guide explains the scope, features, and practical steps for using West Bengal’s digital land services portal. For official services and your own record lookups, visit
+      <a href="https://banglarrbhumi.com/" rel="noopener" target="_blank">BANGLARBHUMI<br>Land Records of West Bengal</a>
+      (official portal link used once as requested).
+    </p>
+  </section>
+
+  <main class="container prose">
+    <article>
+      <h2 id="services">What you can do on the portal</h2>
+      <div class="cards" role="list">
+        <div class="card" role="listitem">
+          <h4>Check land records (RoR / Khatian)</h4>
+          <p>View and verify Record‑of‑Rights entries (owner, plot, classification, area, and remarks) for a Khatian number within a chosen district, block, and mouza.</p>
+        </div>
+        <div class="card" role="listitem">
+          <h4>Plot information</h4>
+          <p>Search details by plot number to cross‑check land classification, recorded area, and relevant notes against your documents.</p>
+        </div>
+        <div class="card" role="listitem">
+          <h4>Mutation & conversion status</h4>
+          <p>Track mutation (ownership change) and land‑use conversion applications with application numbers and basic applicant details.</p>
+        </div>
+        <div class="card" role="listitem">
+          <h4>Fee payment receipts</h4>
+          <p>Generate or reprint acknowledgements and receipts for services you have paid for online.</p>
+        </div>
+      </div>
+
+      <h2 id="howto">How to search land records (step‑by‑step)</h2>
+      <ol class="steps">
+        <li>Select your <em>District</em>, <em>Block</em>, and <em>Mouza</em>.</li>
+        <li>Choose search type: <strong>Khatian</strong> number or <strong>Plot</strong> number.</li>
+        <li>Enter the number carefully (avoid leading/trailing spaces) and submit.</li>
+        <li>Review the displayed owner details, classification, plot area, and remarks.</li>
+        <li>Use the print/download option (if available) for your records. For legal use, obtain a certified copy from the competent authority.</li>
+      </ol>
+
+      <div class="note">
+        <strong>Tip:</strong> Keep spellings consistent with your deed—mouza names may have alternate English transliterations.
+      </div>
+
+      <h3>Information you may need handy</h3>
+      <ul>
+        <li>Khatian number (or plot number), and owner’s name as per records.</li>
+        <li>District → Block → Mouza selection (administrative hierarchy).</li>
+        <li>Application number for tracking mutation or conversion requests.</li>
+      </ul>
+
+      <h2>Understanding key services</h2>
+      <h3>Record of Rights (RoR / Khatian)</h3>
+      <p>The RoR summarizes who the recorded owner is, land classification, and other particulars. Use it to verify what is reflected in revenue records before transactions.</p>
+
+      <h3>Mutation</h3>
+      <p>Mutation updates ownership details in revenue records after events such as sale, inheritance, or gift. Online tracking helps you follow file movement and objections, if any.</p>
+
+      <h3>Conversion</h3>
+      <p>Conversion requests change land‑use classification (e.g., agricultural to non‑agricultural) as per applicable rules and approvals. Ensure you meet local planning norms before applying.</p>
+
+      <h2>Best‑practice checklist</h2>
+      <ul>
+        <li>Cross‑check names, plot numbers, and areas on the portal with your deed and survey maps.</li>
+        <li>Confirm encumbrances and title independently—revenue records are not the same as a title certificate.</li>
+        <li>Keep digital copies of receipts and acknowledgements for future reference.</li>
+      </ul>
+
+      <div class="warn">
+        <strong>Important:</strong> Portal data is for stakeholder reference. For enforceable purposes, obtain certified copies or consult qualified professionals (advocate, licensed surveyor, or revenue officials).
+      </div>
+
+      <h2 id="faqs">FAQs</h2>
+      <div class="faq">
+        <details>
+          <summary>Is an online printout of RoR enough for legal transactions?</summary>
+          <p>No. Treat online views as informational. For courts or registries, apply for certified copies from the competent authority.</p>
+        </details>
+        <details>
+          <summary>What if my Khatian/plot doesn’t appear?</summary>
+          <p>Try alternate search inputs (e.g., plot vs Khatian), confirm mouza spelling, or check if the area is under a different block. Records may also be under update or temporarily unavailable.</p>
+        </details>
+        <details>
+          <summary>Why does the owner name differ from my deed?</summary>
+          <p>Mutation might be pending or not reflected. File/track mutation with proper documents to align revenue records with your title.</p>
+        </details>
+        <details>
+          <summary>Can I track mutation status online?</summary>
+          <p>Yes, using the application/acknowledgement number issued at the time of filing.</p>
+        </details>
+      </div>
+
+      <h2>Glossary (quick reference)</h2>
+      <ul>
+        <li><strong>Khatian:</strong> The Record of Rights entry for a holding.</li>
+        <li><strong>Plot (Dag):</strong> A specific parcel number within a mouza.</li>
+        <li><strong>Mouza:</strong> Revenue village or the smallest administrative unit for land records.</li>
+        <li><strong>Mutation:</strong> Process of updating the revenue records after transfer or inheritance.</li>
+        <li><strong>Conversion:</strong> Change of land‑use classification following approval and fees.</li>
+      </ul>
+    </article>
+
+    <aside class="toc" aria-label="Table of contents">
+      <h3>On this page</h3>
+      <a href="#overview">Introduction</a>
+      <a href="#services">Portal Services</a>
+      <a href="#howto">How to Search</a>
+      <a href="#faqs">FAQs</a>
+    </aside>
+  </main>
+
+  <footer class="container">
+    <p>Educational guide. For authoritative information and certified documents, follow official government procedures and notices.</p>
+  </footer>
+</body>
+</html>
